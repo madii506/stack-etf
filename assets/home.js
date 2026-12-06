@@ -23,7 +23,7 @@
     prog.style.transform = `scaleX(${H > 0 ? clamp(y / H, 0, 1) : 0})`;
     let cur = null; for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top < innerHeight * 0.45 && r.bottom > innerHeight * 0.45) cur = s.id; }
     links.forEach(l => l.classList.toggle('on', l.dataset.s === cur));
-    if (!RM) for (const k of kins) { const r = k.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) continue; k.style.transform = `translateX(${(r.top - innerHeight) * (+k.dataset.speed || 0.3)}px)`; }
+    if (!RM) for (const k of kins) { const r = k.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) continue; k.style.setProperty('--x', `${((r.top - innerHeight) * (+k.dataset.speed || 0.3)).toFixed(1)}px`); }
     if (how && track) {
       const r = how.getBoundingClientRect(), total = how.offsetHeight - innerHeight, p = clamp(-r.top / Math.max(1, total), 0, 1);
       const max = Math.max(0, track.scrollWidth - innerWidth);

@@ -438,3 +438,59 @@ h2{margin:0;font-weight:760;font-size:clamp(34px,4.6vw,66px);line-height:1.02;le
 .bub .b span{font-size:clamp(10px,1vw,13px);color:rgba(255,255,255,.8);font-weight:700}
 .bub .b.sm b{font-size:11px}.bub .b.sm span{font-size:9.5px}
 @media (max-width:860px){.appbody .nav .lk:not(.hide-s){display:inline-flex}}
+
+/* ---------------------------------------------------------------- v4: the arrival curtain, dust, the cursor ring and a lot more motion */
+#entry{display:none}
+.from-gate #entry{display:block;position:fixed;inset:0;z-index:200;background:#000;pointer-events:none;animation:entryLift 1.2s cubic-bezier(.76,0,.24,1) .12s forwards}
+.from-gate #entry::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold2) 30%,var(--gold) 70%,transparent)}
+@keyframes entryLift{to{transform:translateY(-102%)}}
+.from-gate .hero h1 .ln span{transition-delay:.62s}
+.from-gate .ready .hero h1 .ln:nth-child(2) span{transition-delay:.76s}
+.from-gate .hero .lede{transition-delay:1s}.from-gate .hero .ctas{transition-delay:1.2s}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+#cring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(243,212,145,.6);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:opacity .3s,background-color .25s}
+#cring.on{opacity:1}#cring.down{background:rgba(243,212,145,.14)}
+@media (hover:none),(pointer:coarse){#cring{display:none}}
+
+/* big outlined section numbers and a gold line that draws in */
+.band{overflow:clip}
+.band>.wrap{position:relative;z-index:1}
+.bignum{position:absolute;right:calc(var(--pad) - .04em);top:clamp(26px,4vw,64px);z-index:0;font-weight:800;font-size:clamp(120px,20vw,320px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(243,212,145,.14);pointer-events:none;user-select:none;will-change:transform}
+.band::after{content:'';position:absolute;left:0;top:0;width:100%;height:1px;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--gold),rgba(217,178,106,.3) 45%,transparent 80%);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.7s cubic-bezier(.16,1,.3,1)}
+.band.inview::after{transform:scaleX(1)}
+
+/* moving bands lean with the scroll speed */
+.kin .kt{transform:translate3d(var(--x,0px),0,0) skewX(calc(var(--vel,0) * -.6deg))}
+
+/* rows filled in by JS pop in one after another */
+.js .stg:not(.stg-on)>*{opacity:0}
+.stg-on:not(.stg-done)>*{animation:popIn .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 55ms + 80ms)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
+
+/* cards tilt toward the pointer with a light streak */
+.js .tlt{position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .3s;will-change:transform}
+.tlt::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;background:linear-gradient(105deg,transparent calc(var(--mx,50%) - 16%),rgba(255,240,210,.075) var(--mx,50%),transparent calc(var(--mx,50%) + 16%))}
+
+/* nav links roll over */
+.roll{display:inline-grid;overflow:hidden;vertical-align:top;line-height:1.3}
+.roll>span{grid-area:1/1;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.roll>span+span{transform:translateY(105%);color:var(--gold2)}
+a:hover>.roll>span:first-child,a:focus-visible>.roll>span:first-child{transform:translateY(-105%)}
+a:hover>.roll>span+span,a:focus-visible>.roll>span+span{transform:none}
+
+/* prices tick */
+.tk-up{animation:tkUp 1.2s ease}.tk-dn{animation:tkDn 1.2s ease}
+@keyframes tkUp{0%,35%{color:var(--up)}}
+@keyframes tkDn{0%,35%{color:var(--down)}}
+
+/* the closing lockup builds itself */
+.end .lock .ch{display:inline-block;font-style:normal;opacity:0;transform:translateY(.55em) rotate(8deg);transition:transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s),opacity .8s var(--d,0s)}
+.end .lock.vis .ch{opacity:1;transform:none}
+.end .lock svg{opacity:0;transform:scale(.5) rotate(-16deg);transition:transform 1.3s cubic-bezier(.16,1,.3,1) .05s,opacity .8s .05s}
+.end .lock.vis svg{opacity:1;transform:none}
+
+/* a light streak crosses the gold buttons now and then */
+.btn:not(.ghost){position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.ghost)::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:34%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg);animation:bsheen 5.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes bsheen{0%,62%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.from-gate #entry{display:none}.js .stg:not(.stg-on)>*{opacity:1}.end .lock .ch,.end .lock svg{opacity:1;transform:none}}
