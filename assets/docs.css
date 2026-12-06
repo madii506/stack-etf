@@ -1,0 +1,21 @@
+.docsbody{background:radial-gradient(1000px 600px at 90% -10%,rgba(217,178,106,.07),transparent 60%),var(--bg)}
+.docs{max-width:1180px;margin:0 auto;padding:120px var(--pad) 120px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.toc{position:sticky;top:110px;align-self:start;display:grid;gap:2px}
+.toc a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:#a9a49b;border-left:2px solid transparent;transition:all .2s}
+.toc a:hover,.toc a.on{color:#fff;background:rgba(255,255,255,.04);border-left-color:var(--gold)}
+.doc{min-width:0}
+.doc h1{margin:0;font-size:clamp(40px,5vw,68px);letter-spacing:-.05em;line-height:1;font-weight:780}
+.doc .lead{font-size:clamp(17px,1.4vw,20px);color:#c4bfb6;margin:22px 0 10px;max-width:62ch}
+.doc h2{margin:64px 0 14px;font-size:clamp(26px,2.6vw,36px);max-width:none;scroll-margin-top:100px}
+.doc p,.doc li{color:#aaa59c;font-size:16px;line-height:1.7;max-width:72ch}
+.doc b{color:#ece8e1}
+.doc ol,.doc ul{padding-left:22px}.doc li{margin:6px 0}
+.note2{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin-top:18px}
+.dtable{margin-top:18px;border:1px solid var(--line2);border-radius:18px;overflow:auto;background:#080809}
+.dtable table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.dtable th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:12px 14px;border-bottom:1px solid var(--line)}
+.dtable td{padding:12px 14px;border-bottom:1px solid var(--line);color:#d9d4cc;vertical-align:top}
+.dtable tr:last-child td{border-bottom:0}
+.dtable td code{font-size:12.5px;color:var(--gold2);word-break:break-all}
+.dtable td .a{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff}.dtable td .a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+@media (max-width:860px){.docsbody .nav .lk:not(.hide-s){display:inline-flex}.docs{grid-template-columns:minmax(0,1fr);padding-top:100px}.toc{position:static;display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:13px}}
