@@ -4,294 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>STACK</title>
-<meta name="description" content="Your balance is an ETF. SOL, BTC, ETH, USDC, EURC and gold in one balance, held in your own wallet, on Solana.">
-<meta name="theme-color" content="#050505">
+<meta name="description" content="Six assets, one stack. SOL, BTC, ETH, USDC, EURC and gold in one balance, held in your own wallet, on Solana.">
+<meta name="theme-color" content="#030303">
 <meta property="og:type" content="website">
 <meta property="og:title" content="STACK">
-<meta property="og:description" content="Your balance is an ETF. Six assets in one balance, in your own wallet, on Solana.">
+<meta property="og:description" content="Six assets, one stack. SOL, BTC, ETH, dollars, euros and gold in one balance, in your own wallet, on Solana.">
 <meta property="og:image" content="https://stack-etf.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="modulepreload" href="/assets/three.module.min.js">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/gate.css?v=1">
+<link rel="prefetch" href="/home">
 </head>
-<body class="home">
-<div id="glow" aria-hidden="true"></div>
-<nav class="nav" id="nav" aria-label="Sections">
-  <a class="lk" href="#story" data-s="story">Story</a>
-  <a class="lk l2" href="#pulse" data-s="pulse">Pulse</a>
-  <a class="lk" href="#markets" data-s="markets">Markets</a>
-  <a class="lk" href="#basket" data-s="basket">Basket</a>
-  <a class="lk" href="#split" data-s="split">Split</a>
-  <a class="lk l2" href="#depth" data-s="depth">Depth</a>
-  <a class="lk l2" href="#routes" data-s="routes">Routes</a>
-  <a class="lk l2" href="#tokens" data-s="tokens">Tokens</a>
-  <a class="lk l2" href="#holders" data-s="holders">Holders</a>
-  <a class="lk" href="#how" data-s="how">How</a>
-  <a class="lk l2" href="#card" data-s="card">Card</a>
-  <a class="lk l2" href="#solana" data-s="solana">Solana</a>
-  <a class="lk l2" href="#keys" data-s="keys">Keys</a>
-  <a class="lk" href="#faq" data-s="faq">FAQ</a>
-  <a class="lk" href="/docs">Docs</a>
-  <button class="lk menu" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
-  <a class="btn mag" href="/app">Open app</a>
-  <span class="prog" aria-hidden="true"><b id="prog"></b></span>
-</nav>
-<div class="sheet" id="sheet" hidden>
-  <a href="#story">Story</a><a href="#pulse">Pulse</a><a href="#markets">Markets</a><a href="#basket">Basket</a><a href="#split">Split</a><a href="#depth">Depth</a><a href="#routes">Routes</a><a href="#tokens">Tokens</a><a href="#holders">Holders</a>
-  <a href="#how">How it works</a><a href="#card">Card</a><a href="#solana">Solana</a><a href="#keys">Keys</a><a href="#faq">FAQ</a><a href="/docs">Docs</a><a href="/app" class="gold">Open app →</a>
-</div>
-
-<header class="hero" id="top">
-  <div class="bg" style="background-image:url(/assets/hero.jpg)"></div>
-  <div class="sweep"></div>
-  <div id="hero3d" aria-hidden="true"><img class="fallback" src="/assets/cards.webp" alt=""></div>
-  <div class="copy">
-    <h1><span class="ln"><span>Your balance</span></span><span class="ln"><span>is an <em>ETF.</em></span></span></h1>
-    <p class="lede">SOL, BTC, ETH, dollars, euros and gold in one balance. Held in your own wallet, routed by Jupiter, on Solana.</p>
-    <div class="ctas"><a class="btn mag" href="/app">Open app <span class="arw">→</span></a><a class="btn ghost mag" href="#story">See how</a></div>
+<body class="gatebody">
+<div class="g-bg" style="background-image:url(/assets/hero.jpg)" aria-hidden="true"></div>
+<canvas id="gate3d" aria-hidden="true"></canvas>
+<div class="g-vig" aria-hidden="true"></div>
+<main class="g-mid">
+  <h1 class="g-lock" aria-label="stack"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 126.0 87.0"><path fill="currentColor" fill-rule="evenodd" d="M37.3 0.1 L36.5 0.2 L35.6 0.4 L34.8 0.7 L34.0 1.0 L33.3 1.3 L32.5 1.7 L31.8 2.2 L31.1 2.7 L30.4 3.2 L29.8 3.8 L29.2 4.4 L28.7 5.1 L28.2 5.8 L27.7 6.5 L27.3 7.3 L27.0 8.0 L26.7 8.8 L26.4 9.6 L26.2 10.5 L26.1 11.3 L26.0 12.1 L26.0 13.0 L26.0 16.0 L37.0 16.0 L37.0 13.2 L37.0 12.9 L37.0 12.7 L37.0 12.6 L37.1 12.5 L37.1 12.4 L37.2 12.2 L37.2 12.1 L37.3 12.0 L37.3 11.9 L37.4 11.8 L37.5 11.7 L37.6 11.6 L37.7 11.5 L37.8 11.4 L37.9 11.3 L38.0 11.3 L38.1 11.2 L38.2 11.2 L38.4 11.1 L38.5 11.1 L38.6 11.0 L38.7 11.0 L38.9 11.0 L39.2 11.0 L112.8 11.0 L113.1 11.0 L113.3 11.0 L113.4 11.0 L113.5 11.1 L113.6 11.1 L113.8 11.2 L113.9 11.2 L114.0 11.3 L114.1 11.3 L114.2 11.4 L114.3 11.5 L114.4 11.6 L114.5 11.7 L114.6 11.8 L114.7 11.9 L114.7 12.0 L114.8 12.1 L114.8 12.2 L114.9 12.4 L114.9 12.5 L115.0 12.6 L115.0 12.7 L115.0 12.9 L115.0 13.2 L115.0 49.8 L115.0 50.1 L115.0 50.3 L115.0 50.4 L114.9 50.5 L114.9 50.6 L114.8 50.8 L114.8 50.9 L114.7 51.0 L114.7 51.1 L114.6 51.2 L114.5 51.3 L114.4 51.4 L114.3 51.5 L114.2 51.6 L114.1 51.7 L114.0 51.7 L113.9 51.8 L113.8 51.8 L113.6 51.9 L113.5 51.9 L113.4 52.0 L113.3 52.0 L113.1 52.0 L112.8 52.0 L108.0 52.0 L108.0 63.0 L113.0 63.0 L113.9 63.0 L114.7 62.9 L115.5 62.8 L116.4 62.6 L117.2 62.3 L118.0 62.0 L118.7 61.7 L119.5 61.3 L120.2 60.8 L120.9 60.3 L121.6 59.8 L122.2 59.2 L122.8 58.6 L123.3 57.9 L123.8 57.2 L124.3 56.5 L124.7 55.7 L125.0 55.0 L125.3 54.2 L125.6 53.4 L125.8 52.5 L125.9 51.7 L126.0 50.9 L126.0 50.0 L126.0 13.0 L126.0 12.1 L125.9 11.3 L125.8 10.5 L125.6 9.6 L125.3 8.8 L125.0 8.0 L124.7 7.3 L124.3 6.5 L123.8 5.8 L123.3 5.1 L122.8 4.4 L122.2 3.8 L121.6 3.2 L120.9 2.7 L120.2 2.2 L119.5 1.7 L118.7 1.3 L118.0 1.0 L117.2 0.7 L116.4 0.4 L115.5 0.2 L114.7 0.1 L113.9 0.0 L113.0 0.0 L39.0 0.0 L38.1 0.0ZM12.1 24.0 L11.3 24.1 L10.5 24.2 L9.6 24.4 L8.8 24.7 L8.0 25.0 L7.3 25.3 L6.5 25.7 L5.8 26.2 L5.1 26.7 L4.4 27.2 L3.8 27.8 L3.2 28.4 L2.7 29.1 L2.2 29.8 L1.7 30.5 L1.3 31.3 L1.0 32.0 L0.7 32.8 L0.4 33.6 L0.2 34.5 L0.1 35.3 L0.0 36.1 L0.0 37.0 L0.0 74.0 L0.0 74.9 L0.1 75.7 L0.2 76.5 L0.4 77.4 L0.7 78.2 L1.0 79.0 L1.3 79.7 L1.7 80.5 L2.2 81.2 L2.7 81.9 L3.2 82.6 L3.8 83.2 L4.4 83.8 L5.1 84.3 L5.8 84.8 L6.5 85.3 L7.3 85.7 L8.0 86.0 L8.8 86.3 L9.6 86.6 L10.5 86.8 L11.3 86.9 L12.1 87.0 L13.0 87.0 L87.0 87.0 L87.9 87.0 L88.7 86.9 L89.5 86.8 L90.4 86.6 L91.2 86.3 L92.0 86.0 L92.7 85.7 L93.5 85.3 L94.2 84.8 L94.9 84.3 L95.6 83.8 L96.2 83.2 L96.8 82.6 L97.3 81.9 L97.8 81.2 L98.3 80.5 L98.7 79.7 L99.0 79.0 L99.3 78.2 L99.6 77.4 L99.8 76.5 L99.9 75.7 L100.0 74.9 L100.0 74.0 L100.0 37.0 L100.0 36.1 L99.9 35.3 L99.8 34.5 L99.6 33.6 L99.3 32.8 L99.0 32.0 L98.7 31.3 L98.3 30.5 L97.8 29.8 L97.3 29.1 L96.8 28.4 L96.2 27.8 L95.6 27.2 L94.9 26.7 L94.2 26.2 L93.5 25.7 L92.7 25.3 L92.0 25.0 L91.2 24.7 L90.4 24.4 L89.5 24.2 L88.7 24.1 L87.9 24.0 L87.0 24.0 L13.0 24.0ZM32.5 46.0 L32.8 46.1 L33.0 46.1 L33.3 46.2 L33.5 46.3 L33.8 46.4 L34.0 46.5 L34.2 46.7 L34.4 46.8 L34.6 47.0 L34.8 47.2 L35.0 47.4 L35.2 47.6 L35.3 47.8 L35.5 48.0 L35.6 48.2 L35.7 48.5 L35.8 48.7 L35.9 49.0 L35.9 49.2 L36.0 49.5 L36.0 49.7 L36.0 50.0 L36.0 58.0 L36.0 58.3 L36.0 58.5 L35.9 58.8 L35.9 59.0 L35.8 59.3 L35.7 59.5 L35.6 59.8 L35.5 60.0 L35.3 60.2 L35.2 60.4 L35.0 60.6 L34.8 60.8 L34.6 61.0 L34.4 61.2 L34.2 61.3 L34.0 61.5 L33.8 61.6 L33.5 61.7 L33.3 61.8 L33.0 61.9 L32.8 61.9 L32.5 62.0 L32.3 62.0 L32.0 62.0 L18.0 62.0 L17.7 62.0 L17.5 62.0 L17.2 61.9 L17.0 61.9 L16.7 61.8 L16.5 61.7 L16.2 61.6 L16.0 61.5 L15.8 61.3 L15.6 61.2 L15.4 61.0 L15.2 60.8 L15.0 60.6 L14.8 60.4 L14.7 60.2 L14.5 60.0 L14.4 59.8 L14.3 59.5 L14.2 59.3 L14.1 59.0 L14.1 58.8 L14.0 58.5 L14.0 58.3 L14.0 58.0 L14.0 50.0 L14.0 49.7 L14.0 49.5 L14.1 49.2 L14.1 49.0 L14.2 48.7 L14.3 48.5 L14.4 48.2 L14.5 48.0 L14.7 47.8 L14.8 47.6 L15.0 47.4 L15.2 47.2 L15.4 47.0 L15.6 46.8 L15.8 46.7 L16.0 46.5 L16.2 46.4 L16.5 46.3 L16.7 46.2 L17.0 46.1 L17.2 46.1 L17.5 46.0 L17.7 46.0 L18.0 46.0 L32.0 46.0 L32.3 46.0Z"/></svg><span class="g-word" aria-hidden="true"><i>s</i><i>t</i><i>a</i><i>c</i><i>k</i></span></h1>
+  <div class="g-ctas">
+    <a class="btn mag" id="enter" href="/home">Enter <span class="arw">→</span></a>
+    <button class="btn ghost mag" data-connect data-label="Connect"><span class="wlbl">Connect</span></button>
   </div>
-  <a class="scroll" href="#live" aria-label="Scroll down"></a>
-</header>
-
-<div class="tape" id="live" aria-label="Live prices">
-  <div class="live"><span class="dot off" id="liveDot"></span><span id="liveLbl">LIVE</span></div>
-  <div class="track" id="tape"></div>
-</div>
-
-<section class="story" id="story" aria-label="One card becomes six">
-  <div class="pin">
-    <canvas id="storyCanvas" aria-hidden="true"></canvas>
-    <div class="cap">
-      <div class="phase on" data-ph="0"><div class="eyebrow">The idea</div><h2>One balance.</h2><p>In your wallet it looks like one card, one number.</p></div>
-      <div class="phase" data-ph="1"><div class="eyebrow">Open it up</div><h2>Six assets inside.</h2><p>Solana, Bitcoin, Ether, dollars, euros and gold.</p></div>
-      <div class="phase" data-ph="2"><div class="eyebrow">Live</div><h2>Each one priced live.</h2><p>Every card shows its real price and its move today, right now.</p></div>
-      <div class="phase" data-ph="3"><div class="eyebrow">Together</div><h2>Held as one.</h2><p>Your balance is an ETF.</p></div>
-    </div>
-    <div class="dots" id="sdots"><i class="on"></i><i></i><i></i><i></i></div>
-    <div class="sbar"><b id="sbar"></b></div>
-  </div>
-</section>
-
-<div class="kin" aria-hidden="true"><div class="kt" data-speed="0.35">Your balance is an ETF <i>—</i> SOL · BTC · ETH · USDC · EURC · GOLD <i>—</i> Your balance is an ETF <i>—</i> SOL · BTC · ETH · USDC · EURC · GOLD <i>—</i></div></div>
-
-
-<section class="pulse" id="pulse" aria-label="The six markets in the last 24 hours">
-  <div class="pin">
-    <div class="pbg"></div>
-    <div class="ph0"><div class="eyebrow">The six, in the last 24 hours</div></div>
-    <div class="stage">
-      <div class="pn on" data-i="0"><b class="num" data-n="vol">—</b><span>traded across the six markets</span></div>
-      <div class="pn" data-i="1"><b class="num" data-n="trades">—</b><span>buys and sells, one by one</span></div>
-      <div class="pn" data-i="2"><b class="num" data-n="traders">—</b><span>trader wallets, counted per market</span></div>
-      <div class="pn" data-i="3"><b class="num" data-n="holders">—</b><span>holder accounts across the six tokens</span></div>
-      <div class="pn" data-i="4"><b class="num" data-n="mcap">—</b><span>of market value living on Solana</span></div>
-    </div>
-    <div class="plist" id="plist"></div>
-    <div class="pfoot"><span id="pfn">Live from Jupiter's token API.</span><span class="pbar"><b id="pbar"></b></span></div>
-  </div>
-</section>
-
-<section class="band" id="markets">
-  <div class="wrap">
-    <div class="eyebrow rv">01 — Markets</div>
-    <h2 class="rv d1 words">Six markets, live.</h2>
-    <p class="sub rv d2">Price, volume, holders and who's buying, straight from Jupiter. Pick a timeframe.</p>
-    <div class="tfs rv d3" id="tfs"><button data-tf="stats5m">5m</button><button data-tf="stats1h">1h</button><button data-tf="stats6h">6h</button><button data-tf="stats24h" class="on">24h</button></div>
-    <div class="mkts" id="mkts"></div>
-    <div class="state" id="mktState"></div>
-  </div>
-</section>
-
-<section class="band dim" id="basket">
-  <div class="wrap split2">
-    <div>
-      <div class="eyebrow rv">02 — The basket</div>
-      <h2 class="rv d1 words">Pick a mix. Watch it move.</h2>
-      <p class="sub rv d2">Three ready baskets. The ring's centre is how that mix moved over the timeframe you pick, from live market data.</p>
-      <div class="tabs rv d3" id="tabs" role="tablist"><span class="pillbg" id="pillbg"></span>
-        <button data-p="steady" role="tab">Steady</button><button data-p="balanced" role="tab">Balanced</button><button data-p="bold" role="tab">Bold</button></div>
-      <div class="tfs sm rv d3" id="btfs"><button data-tf="stats5m">5m</button><button data-tf="stats1h">1h</button><button data-tf="stats6h">6h</button><button data-tf="stats24h" class="on">24h</button></div>
-      <div class="legend rv d4" id="legend"></div>
-      <div class="note rv d5" id="pnote"></div>
-    </div>
-    <div class="donutbox rv d2" id="donut">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="80"/><g id="segs"></g></svg>
-      <div class="mid"><small id="btfl">Last 24h</small><b class="num" id="bchg">—</b><span id="bname">Balanced</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="split">
-  <div class="wrap">
-    <div class="eyebrow rv">03 — Split any amount</div>
-    <h2 class="rv d1 words">Put in any amount. Get the basket.</h2>
-    <p class="sub rv d2">See exactly what you'd hold at today's prices, then ask Jupiter for the real routes your swaps would take right now.</p>
-    <div class="calc rv d3">
-      <div class="top">
-        <label class="in"><span>$</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="100" aria-label="Amount in US dollars"></label>
-        <div class="chips" id="chips"><button data-v="50">$50</button><button data-v="100" class="on">$100</button><button data-v="500">$500</button><button data-v="1000">$1,000</button></div>
-      </div>
-      <div class="rows" id="slices"></div>
-      <div class="bot"><div class="st" id="qst">Prices are live. Quotes come straight from Jupiter.</div><button class="btn mag" id="getq">Get real quotes</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="band dim" id="depth">
-  <div class="wrap">
-    <div class="eyebrow rv">04 — Depth</div>
-    <h2 class="rv d1 words">How deep is each market?</h2>
-    <p class="sub rv d2">Live Jupiter quotes for buying each asset with $100 up to $100,000 of USDC. Lower price impact means a deeper market and a fairer fill.</p>
-    <div class="depth rv d3" id="depthGrid"></div>
-    <div class="dbot rv d4"><span class="st" id="dst">Runs when you scroll here.</span><button class="btn ghost mag" id="drun">Run again</button></div>
-  </div>
-</section>
-
-
-<section class="band" id="routes">
-  <div class="wrap">
-    <div class="eyebrow rv">05 — Routes</div>
-    <h2 class="rv d1 words">See the route your money takes.</h2>
-    <p class="sub rv d2">Pick an asset and a size. This draws the exact path Jupiter would use right now: which pools, which tokens in between, and how the amount splits.</p>
-    <div class="rctl rv d3"><div class="chips" id="rA"></div><div class="chips" id="rS"></div></div>
-    <div class="rmap rv d3"><svg id="rsvg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet" aria-label="Route diagram"></svg></div>
-    <div class="rsum rv d4" id="rsum"></div>
-  </div>
-</section>
-
-<section class="band dim" id="tokens">
-  <div class="wrap">
-    <div class="eyebrow rv">06 — Under the hood</div>
-    <h2 class="rv d1 words">What you actually hold.</h2>
-    <p class="sub rv d2">Every token, who issues it and the controls written into it on chain, read live. The full addresses are in the docs.</p>
-    <div class="ttable rv d3" id="ttable"></div>
-  </div>
-</section>
-
-
-<section class="band" id="holders">
-  <div class="wrap split2">
-    <div>
-      <div class="eyebrow rv">07 — Holders</div>
-      <h2 class="rv d1 words">Who holds it.</h2>
-      <p class="sub rv d2">Each bubble is one token, sized by how many accounts hold it. The bars are each token's market value on Solana, on a log scale.</p>
-      <div class="mcb rv d3" id="mcb"></div>
-    </div>
-    <div class="bub rv d2" id="bub"></div>
-  </div>
-</section>
-
-<div class="kin alt" aria-hidden="true"><div class="kt" data-speed="-0.3">No custody <i>✦</i> No sign-up <i>✦</i> You sign everything <i>✦</i> Routed by Jupiter <i>✦</i> No custody <i>✦</i> No sign-up <i>✦</i> You sign everything <i>✦</i> Routed by Jupiter <i>✦</i></div></div>
-
-<section class="how" id="how">
-  <div class="pin">
-    <div class="hhead"><div class="eyebrow">08 — How it works</div><h2>Five steps. No account.</h2></div>
-    <div class="htrack" id="htrack">
-      <article class="hp"><span class="n">01</span><h3>Connect</h3><p>Phantom, Solflare or Backpack. No email, no sign-up, no deposit into anyone else's wallet.</p>
-        <svg viewBox="0 0 300 170" fill="none"><rect class="draw" style="--len:620" x="70" y="30" width="160" height="110" rx="18" stroke="#d9b26a" stroke-width="2"/><rect class="draw" style="--len:200" x="168" y="68" width="62" height="34" rx="10" stroke="#d9b26a" stroke-width="2"/><circle cx="186" cy="85" r="5" fill="#f3d491"/><path class="flowdash" d="M14 85 H62" stroke="#8f8b84" stroke-width="2"/><path class="flowdash" d="M238 85 H290" stroke="#8f8b84" stroke-width="2"/></svg></article>
-      <article class="hp"><span class="n">02</span><h3>Choose a mix</h3><p>Steady, Balanced or Bold. Each is a fixed set of weights across the six assets.</p>
-        <svg viewBox="0 0 300 170" fill="none"><g transform="translate(150 85)"><circle r="56" stroke="#1d1c1a" stroke-width="22"/><circle r="56" stroke="#a48cff" stroke-width="22" stroke-dasharray="70 282" transform="rotate(-90)"/><circle r="56" stroke="#f2a650" stroke-width="22" stroke-dasharray="88 264" stroke-dashoffset="-70" transform="rotate(-90)"/><circle r="56" stroke="#9fb2ff" stroke-width="22" stroke-dasharray="53 299" stroke-dashoffset="-158" transform="rotate(-90)"/><circle r="56" stroke="#5d93ff" stroke-width="22" stroke-dasharray="53 299" stroke-dashoffset="-211" transform="rotate(-90)"/><circle r="56" stroke="#56d4bd" stroke-width="22" stroke-dasharray="18 334" stroke-dashoffset="-264" transform="rotate(-90)"/><circle r="56" stroke="#e4c27a" stroke-width="22" stroke-dasharray="70 282" stroke-dashoffset="-282" transform="rotate(-90)"/></g></svg></article>
-      <article class="hp"><span class="n">03</span><h3>Stack</h3><p>Put in SOL or USDC. Jupiter routes each slice into your wallet, and you approve the swaps.</p>
-        <svg viewBox="0 0 300 170" fill="none"><circle cx="50" cy="85" r="24" stroke="#d9b26a" stroke-width="2"/><text x="50" y="90" text-anchor="middle" fill="#f3d491" style="font:800 14px Manrope">$</text><g stroke="#3a3833" stroke-width="1.5"><path class="flowdash" d="M76 85 C150 85 150 15 236 15"/><path class="flowdash" d="M76 85 C150 85 150 43 236 43"/><path class="flowdash" d="M76 85 C150 85 150 71 236 71"/><path class="flowdash" d="M76 85 C150 85 150 99 236 99"/><path class="flowdash" d="M76 85 C150 85 150 127 236 127"/><path class="flowdash" d="M76 85 C150 85 150 155 236 155"/></g><circle cx="250" cy="15" r="9" fill="#a48cff"/><circle cx="250" cy="43" r="9" fill="#f2a650"/><circle cx="250" cy="71" r="9" fill="#9fb2ff"/><circle cx="250" cy="99" r="9" fill="#5d93ff"/><circle cx="250" cy="127" r="9" fill="#56d4bd"/><circle cx="250" cy="155" r="9" fill="#e4c27a"/></svg></article>
-      <article class="hp"><span class="n">04</span><h3>Hold</h3><p>Your balance now moves like an index of six assets. The app shows it live, slice by slice.</p>
-        <svg viewBox="0 0 300 170" fill="none"><path class="draw" style="--len:420" d="M14 140 L54 118 L89 128 L124 86 L159 100 L194 60 L229 74 L286 26" stroke="#d9b26a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 156 H286" stroke="#2a2925"/><circle cx="286" cy="26" r="6" fill="#f3d491"/></svg></article>
-      <article class="hp"><span class="n">05</span><h3>Rebalance or send</h3><p>When the mix drifts, one plan brings it back to target. Send any of the six to any address.</p>
-        <svg viewBox="0 0 300 170" fill="none"><g stroke-width="10" stroke-linecap="round"><path d="M40 50 H190" stroke="#a48cff"/><path d="M40 85 H140" stroke="#f2a650"/><path d="M40 120 H230" stroke="#e4c27a"/></g><path class="flowdash" d="M200 50 H260 M150 85 H260 M240 120 H260" stroke="#8f8b84" stroke-width="2"/><path d="M260 30 V140" stroke="#d9b26a" stroke-width="2" stroke-dasharray="4 6"/></svg></article>
-    </div>
-    <div class="hprog"><b id="hprog"></b></div>
-  </div>
-</section>
-
-<section class="band" id="card">
-  <div class="wrap split2">
-    <div>
-      <div class="eyebrow rv">09 — The card</div>
-      <h2 class="rv d1 words">Your balance has a face.</h2>
-      <p class="sub rv d2">Every asset you hold, printed on one card. Move your pointer over it.</p>
-    </div>
-    <div class="rv d2">
-      <div class="cardstage"><div class="mcard" id="mcard">
-        <div class="cw">stack</div><div class="chip"></div>
-        <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17"/></svg>
-        <div class="cur" id="mcur"><span>SOL</span><span>BTC</span><span>ETH</span><span>USDC</span><span>EURC</span><span>GOLD</span></div>
-        <div class="etf">ETF</div><div class="shine"></div></div></div>
-      <div class="cardnote">A picture of your balance. stack doesn't issue payment cards.</div>
-    </div>
-  </div>
-</section>
-
-<section class="band dim" id="solana">
-  <div class="wrap">
-    <div class="eyebrow rv">10 — Solana, live</div>
-    <h2 class="rv d1 words">The chain under your balance.</h2>
-    <p class="sub rv d2">Read straight from a Solana node every few seconds. This is where every swap lands.</p>
-    <div class="solg">
-      <div class="st1 rv d1"><small>Current slot</small><b class="num roll" id="slot">—</b><span class="mute">a new block every ~400 ms</span></div>
-      <div class="st1 rv d2"><small>Transactions per second</small><b class="num" id="tps">—</b><div class="tbars" id="tbars"></div><span class="mute">average of the last 5 minutes</span></div>
-      <div class="st1 rv d3"><small>Epoch</small><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="rt"/><circle cx="60" cy="60" r="50" class="rf" id="ering"/></svg><div><b class="num" id="epoch">—</b><span class="mute" id="eleft"></span></div></div></div>
-      <div class="st1 rv d4"><small>Median priority fee</small><b class="num" id="pfee">—</b><span class="mute" id="pfeeN">micro-lamports per compute unit, last 150 slots</span></div>
-    </div>
-    <div class="state" id="solState"></div>
-  </div>
-</section>
-
-<section class="band" id="keys">
-  <div class="wrap">
-    <div class="eyebrow rv">11 — Your keys</div>
-    <h2 class="rv d1 words">Your wallet. Your keys. Always.</h2>
-    <div class="keys">
-      <div class="k rv d1"><b>No custody</b><p>Swaps go from Jupiter straight into your wallet. stack never holds a single token.</p></div>
-      <div class="k rv d2"><b>No sign-up</b><p>No email, no password, no forms. Your wallet is the account.</p></div>
-      <div class="k rv d3"><b>You sign everything</b><p>Every swap and every send is built in the open and approved by you in your own wallet.</p></div>
-      <div class="k rv d1"><b>No fee on top</b><p>stack adds nothing. You pay Solana's network fee and the pools' own fees, already inside every quote.</p></div>
-      <div class="k rv d2"><b>No tracking</b><p>No cookies, no analytics. The page talks to Jupiter and a Solana node, nothing else.</p></div>
-      <div class="k rv d3"><b>Open to check</b><p>Every transaction links to Solscan, and every price and route on this page comes from a public API.</p></div>
-    </div>
-    <div class="flow rv d2"><svg viewBox="0 0 1000 200" id="flowSvg">
-      <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#d9b26a" stop-opacity=".1"/><stop offset=".5" stop-color="#f3d491"/><stop offset="1" stop-color="#d9b26a" stop-opacity=".1"/></linearGradient></defs>
-      <rect x="20" y="60" width="210" height="80" rx="16" fill="#0e0e10" stroke="rgba(255,255,255,.12)"/><text x="125" y="96" text-anchor="middle">Your wallet</text><text class="s" x="125" y="118" text-anchor="middle">you sign</text>
-      <rect x="395" y="60" width="210" height="80" rx="16" fill="#0e0e10" stroke="rgba(255,255,255,.12)"/><text x="500" y="96" text-anchor="middle">Jupiter</text><text class="s" x="500" y="118" text-anchor="middle" id="flowLbl">best route, live</text>
-      <rect x="770" y="60" width="210" height="80" rx="16" fill="#0e0e10" stroke="rgba(217,178,106,.5)"/><text x="875" y="96" text-anchor="middle">Your wallet</text><text class="s" x="875" y="118" text-anchor="middle">holds the basket</text>
-      <path d="M232 100 H393" stroke="#2a2925" stroke-width="2"/><path d="M607 100 H768" stroke="#2a2925" stroke-width="2"/>
-      <path class="flowdash" d="M232 100 H393" stroke="url(#fg)" stroke-width="2.5"/><path class="flowdash" d="M607 100 H768" stroke="url(#fg)" stroke-width="2.5"/>
-      <text class="s" x="500" y="176" text-anchor="middle">stack only builds the request. It never sits between you and your tokens.</text></svg></div>
-  </div>
-</section>
-
-<section class="band dim" id="faq">
-  <div class="wrap">
-    <div class="eyebrow rv">12 — Questions</div>
-    <h2 class="rv d1 words">The short answers.</h2>
-    <div class="faq rv d2">
-      <details><summary>Is stack a bank?</summary><p>No. stack is software that builds swaps on Solana. Your assets stay in your own wallet, and nothing is insured or guaranteed.</p></details>
-      <details><summary>What's actually in the basket?</summary><p>SOL, cbBTC (Coinbase's wrapped Bitcoin), ETH bridged by Wormhole Portal, USDC and EURC from Circle, and GLDx, a tokenized gold share from xStocks. All six are real Solana tokens that Jupiter routes today.</p></details>
-      <details><summary>Who holds my money?</summary><p>You do. Each swap is built by Jupiter, approved in your wallet and lands in your wallet. stack never takes custody of anything.</p></details>
-      <details><summary>What does it cost?</summary><p>stack adds no fee. You pay Solana's network fee and the pools' own trading fees, which Jupiter includes in every quote you see.</p></details>
-      <details><summary>How many times do I approve?</summary><p>Once per batch when your wallet supports signing several transactions together, otherwise once per swap. A full basket is up to five swaps.</p></details>
-      <details><summary>What if a swap fails halfway?</summary><p>Each swap is its own transaction, so the ones that landed stay landed and the rest simply don't happen. The app shows each one with a Solscan link, and you can run the rest again.</p></details>
-      <details><summary>Can any of the tokens stop working?</summary><p>They're issued by third parties (Coinbase, Wormhole, Circle, xStocks) and several have freeze authority written into them. The Under the hood section shows which, live.</p></details>
-      <details><summary>Is there a card I can pay with?</summary><p>Not today. The card is a picture of your balance, not a payment card.</p></details>
-      <details><summary>Does it work on my phone?</summary><p>Yes. Open the site inside Phantom or Solflare's browser, or tap Connect and the app opens it there for you.</p></details>
-      <details><summary>Is this financial advice?</summary><p>No. The baskets are examples, not recommendations. Prices move and you can lose money.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="end">
-  <div class="bgglow"></div>
-  <div class="lock rv"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 126.0 87.0"><path fill="currentColor" fill-rule="evenodd" d="M37.3 0.1 L36.5 0.2 L35.6 0.4 L34.8 0.7 L34.0 1.0 L33.3 1.3 L32.5 1.7 L31.8 2.2 L31.1 2.7 L30.4 3.2 L29.8 3.8 L29.2 4.4 L28.7 5.1 L28.2 5.8 L27.7 6.5 L27.3 7.3 L27.0 8.0 L26.7 8.8 L26.4 9.6 L26.2 10.5 L26.1 11.3 L26.0 12.1 L26.0 13.0 L26.0 16.0 L37.0 16.0 L37.0 13.2 L37.0 12.9 L37.0 12.7 L37.0 12.6 L37.1 12.5 L37.1 12.4 L37.2 12.2 L37.2 12.1 L37.3 12.0 L37.3 11.9 L37.4 11.8 L37.5 11.7 L37.6 11.6 L37.7 11.5 L37.8 11.4 L37.9 11.3 L38.0 11.3 L38.1 11.2 L38.2 11.2 L38.4 11.1 L38.5 11.1 L38.6 11.0 L38.7 11.0 L38.9 11.0 L39.2 11.0 L112.8 11.0 L113.1 11.0 L113.3 11.0 L113.4 11.0 L113.5 11.1 L113.6 11.1 L113.8 11.2 L113.9 11.2 L114.0 11.3 L114.1 11.3 L114.2 11.4 L114.3 11.5 L114.4 11.6 L114.5 11.7 L114.6 11.8 L114.7 11.9 L114.7 12.0 L114.8 12.1 L114.8 12.2 L114.9 12.4 L114.9 12.5 L115.0 12.6 L115.0 12.7 L115.0 12.9 L115.0 13.2 L115.0 49.8 L115.0 50.1 L115.0 50.3 L115.0 50.4 L114.9 50.5 L114.9 50.6 L114.8 50.8 L114.8 50.9 L114.7 51.0 L114.7 51.1 L114.6 51.2 L114.5 51.3 L114.4 51.4 L114.3 51.5 L114.2 51.6 L114.1 51.7 L114.0 51.7 L113.9 51.8 L113.8 51.8 L113.6 51.9 L113.5 51.9 L113.4 52.0 L113.3 52.0 L113.1 52.0 L112.8 52.0 L108.0 52.0 L108.0 63.0 L113.0 63.0 L113.9 63.0 L114.7 62.9 L115.5 62.8 L116.4 62.6 L117.2 62.3 L118.0 62.0 L118.7 61.7 L119.5 61.3 L120.2 60.8 L120.9 60.3 L121.6 59.8 L122.2 59.2 L122.8 58.6 L123.3 57.9 L123.8 57.2 L124.3 56.5 L124.7 55.7 L125.0 55.0 L125.3 54.2 L125.6 53.4 L125.8 52.5 L125.9 51.7 L126.0 50.9 L126.0 50.0 L126.0 13.0 L126.0 12.1 L125.9 11.3 L125.8 10.5 L125.6 9.6 L125.3 8.8 L125.0 8.0 L124.7 7.3 L124.3 6.5 L123.8 5.8 L123.3 5.1 L122.8 4.4 L122.2 3.8 L121.6 3.2 L120.9 2.7 L120.2 2.2 L119.5 1.7 L118.7 1.3 L118.0 1.0 L117.2 0.7 L116.4 0.4 L115.5 0.2 L114.7 0.1 L113.9 0.0 L113.0 0.0 L39.0 0.0 L38.1 0.0ZM12.1 24.0 L11.3 24.1 L10.5 24.2 L9.6 24.4 L8.8 24.7 L8.0 25.0 L7.3 25.3 L6.5 25.7 L5.8 26.2 L5.1 26.7 L4.4 27.2 L3.8 27.8 L3.2 28.4 L2.7 29.1 L2.2 29.8 L1.7 30.5 L1.3 31.3 L1.0 32.0 L0.7 32.8 L0.4 33.6 L0.2 34.5 L0.1 35.3 L0.0 36.1 L0.0 37.0 L0.0 74.0 L0.0 74.9 L0.1 75.7 L0.2 76.5 L0.4 77.4 L0.7 78.2 L1.0 79.0 L1.3 79.7 L1.7 80.5 L2.2 81.2 L2.7 81.9 L3.2 82.6 L3.8 83.2 L4.4 83.8 L5.1 84.3 L5.8 84.8 L6.5 85.3 L7.3 85.7 L8.0 86.0 L8.8 86.3 L9.6 86.6 L10.5 86.8 L11.3 86.9 L12.1 87.0 L13.0 87.0 L87.0 87.0 L87.9 87.0 L88.7 86.9 L89.5 86.8 L90.4 86.6 L91.2 86.3 L92.0 86.0 L92.7 85.7 L93.5 85.3 L94.2 84.8 L94.9 84.3 L95.6 83.8 L96.2 83.2 L96.8 82.6 L97.3 81.9 L97.8 81.2 L98.3 80.5 L98.7 79.7 L99.0 79.0 L99.3 78.2 L99.6 77.4 L99.8 76.5 L99.9 75.7 L100.0 74.9 L100.0 74.0 L100.0 37.0 L100.0 36.1 L99.9 35.3 L99.8 34.5 L99.6 33.6 L99.3 32.8 L99.0 32.0 L98.7 31.3 L98.3 30.5 L97.8 29.8 L97.3 29.1 L96.8 28.4 L96.2 27.8 L95.6 27.2 L94.9 26.7 L94.2 26.2 L93.5 25.7 L92.7 25.3 L92.0 25.0 L91.2 24.7 L90.4 24.4 L89.5 24.2 L88.7 24.1 L87.9 24.0 L87.0 24.0 L13.0 24.0ZM32.5 46.0 L32.8 46.1 L33.0 46.1 L33.3 46.2 L33.5 46.3 L33.8 46.4 L34.0 46.5 L34.2 46.7 L34.4 46.8 L34.6 47.0 L34.8 47.2 L35.0 47.4 L35.2 47.6 L35.3 47.8 L35.5 48.0 L35.6 48.2 L35.7 48.5 L35.8 48.7 L35.9 49.0 L35.9 49.2 L36.0 49.5 L36.0 49.7 L36.0 50.0 L36.0 58.0 L36.0 58.3 L36.0 58.5 L35.9 58.8 L35.9 59.0 L35.8 59.3 L35.7 59.5 L35.6 59.8 L35.5 60.0 L35.3 60.2 L35.2 60.4 L35.0 60.6 L34.8 60.8 L34.6 61.0 L34.4 61.2 L34.2 61.3 L34.0 61.5 L33.8 61.6 L33.5 61.7 L33.3 61.8 L33.0 61.9 L32.8 61.9 L32.5 62.0 L32.3 62.0 L32.0 62.0 L18.0 62.0 L17.7 62.0 L17.5 62.0 L17.2 61.9 L17.0 61.9 L16.7 61.8 L16.5 61.7 L16.2 61.6 L16.0 61.5 L15.8 61.3 L15.6 61.2 L15.4 61.0 L15.2 60.8 L15.0 60.6 L14.8 60.4 L14.7 60.2 L14.5 60.0 L14.4 59.8 L14.3 59.5 L14.2 59.3 L14.1 59.0 L14.1 58.8 L14.0 58.5 L14.0 58.3 L14.0 58.0 L14.0 50.0 L14.0 49.7 L14.0 49.5 L14.1 49.2 L14.1 49.0 L14.2 48.7 L14.3 48.5 L14.4 48.2 L14.5 48.0 L14.7 47.8 L14.8 47.6 L15.0 47.4 L15.2 47.2 L15.4 47.0 L15.6 46.8 L15.8 46.7 L16.0 46.5 L16.2 46.4 L16.5 46.3 L16.7 46.2 L17.0 46.1 L17.2 46.1 L17.5 46.0 L17.7 46.0 L18.0 46.0 L32.0 46.0 L32.3 46.0Z"/></svg><span>stack</span></div>
-  <p class="rv d1">Your balance is an ETF. Six assets, one balance, your wallet.</p>
-  <a class="btn mag rv d2" href="/app">Open app <span class="arw">→</span></a>
-</section>
-
+</main>
+<div class="g-tape" aria-label="Live prices"><div id="gtape"></div></div>
+<div class="g-flash" aria-hidden="true"></div>
 <div id="wpick" hidden><div class="box"><h4>Connect a wallet <button data-close aria-label="Close">×</button></h4><div id="wpList"></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/assets/core.js?v=3"></script>
-<script src="/assets/home.js?v=3"></script>
-<script type="module" src="/assets/hero3d.js?v=3"></script>
-<script type="module" src="/assets/story3d.js?v=3"></script>
+<script src="/assets/core.js?v=4"></script>
+<script src="/assets/gate.js?v=1"></script>
+<script type="module" src="/assets/gate3d.js?v=1"></script>
 </body>
 </html>
