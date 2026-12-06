@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STACK docs</title>
+<meta name="description" content="How stack works: the six assets, the mixes, stacking, rebalancing, sending, the data sources and the limits.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="STACK docs"><meta property="og:image" content="https://stack-etf.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3"><link rel="stylesheet" href="/assets/docs.css?v=2">
+</head>
+<body class="docsbody">
+<nav class="nav" aria-label="Main">
+  <a class="lk" href="/">Home</a>
+  <a class="lk hide-s" href="/#markets">Markets</a>
+  <a class="lk hide-s" href="/#routes">Routes</a>
+  <a class="lk" href="/docs">Docs</a>
+  <a class="btn" href="/app">Open app</a>
+</nav>
+<div class="docs">
+  <aside class="toc" id="toc">
+    <a href="#what">What it is</a><a href="#assets">The six assets</a><a href="#mixes">The mixes</a><a href="#stack">Stacking</a><a href="#rebalance">Rebalancing</a>
+    <a href="#send">Sending</a><a href="#data">Where the numbers come from</a><a href="#fees">Fees</a><a href="#limits">Limits and risks</a><a href="#privacy">Privacy</a>
+  </aside>
+  <main class="doc">
+    <div class="eyebrow">Docs</div>
+    <h1>How stack works.</h1>
+    <p class="lead">stack shows the six-asset basket in your wallet, splits new money into it, rebalances it and sends from it. It's a website that builds Solana transactions. You approve every one in your own wallet.</p>
+
+    <h2 id="what">What it is, and isn't</h2>
+    <p>stack is <b>software</b>, not a bank, a fund or a broker. It never holds your tokens, never sees your keys and has no account system. "Your balance is an ETF" describes what you hold: a basket of six assets in fixed weights, in your own wallet. It isn't a registered fund, and nothing is insured or guaranteed.</p>
+
+    <h2 id="assets">The six assets</h2>
+    <p>All six are real Solana tokens that Jupiter routes. The home page reads their holders, supply and on-chain controls live.</p>
+    <div class="dtable" id="atable"></div>
+    <p class="note2"><b>Gold (GLDx)</b> is a tokenized share of a gold ETF, issued by Backed as part of xStocks. Its issuer's terms exclude US persons and some other countries, and the token can be paused under those terms. Check them before you hold it. <b>USDC, EURC, cbBTC and GLDx</b> have freeze authority set, so their issuers can freeze an account. <b>ETH</b> here is Ether bridged by Wormhole Portal, not native Ether.</p>
+
+    <h2 id="mixes">The mixes</h2>
+    <p>A mix is a fixed set of weights. Pick one on the home page or in the app; your choice is remembered in this browser only.</p>
+    <div class="dtable" id="mtable"></div>
+
+    <h2 id="stack">Stacking</h2>
+    <ol>
+      <li>You enter an amount of <b>USDC</b> or <b>SOL</b> and pick a mix. The slice that matches what you put in stays as it is. With SOL, 0.02 SOL is always kept back for fees.</li>
+      <li>The app asks Jupiter for a fresh quote for each other slice, with 0.75% maximum slippage, and has Jupiter build each swap transaction for your wallet.</li>
+      <li>If your wallet can sign several transactions at once, you approve them all in one prompt. Otherwise you approve them one by one.</li>
+      <li>Each swap is sent and confirmed on its own, so the ones that land stay landed even if a later one fails. Every one links to Solscan.</li>
+    </ol>
+    <p>The minimum is $5. A full basket is up to five swaps.</p>
+
+    <h2 id="rebalance">Rebalancing</h2>
+    <p>The app compares what you hold with the mix you picked, in dollars at live prices.</p>
+    <ul>
+      <li>Anything more than <b>2 points</b> (and at least $1) over its target is sold to USDC first.</li>
+      <li>Then USDC buys whatever is more than 2 points under its target, never spending below the USDC target itself.</li>
+      <li>SOL always keeps 0.02 back for fees. Drift under 2 points is left alone, so small moves don't cost you fees.</li>
+    </ul>
+
+    <h2 id="send">Sending</h2>
+    <p>Send any of the six to any Solana address. SOL is a plain transfer. Tokens use a checked transfer, and the app creates the recipient's token account if they don't have one yet, which costs a small rent deposit paid by you.</p>
+
+    <h2 id="data">Where the numbers come from</h2>
+    <ul>
+      <li><b>Prices</b> and 24-hour moves: Jupiter's price API, read every 20 seconds.</li>
+      <li><b>Market stats</b> (volume, buys and sells, traders, holders, market cap, organic score): Jupiter's token API, read every minute.</li>
+      <li><b>Quotes, routes and depth</b>: Jupiter's quote API, asked live when you press a button or scroll to a section.</li>
+      <li><b>Your balance, activity and the Solana section</b>: a Solana node, through a small proxy on this site that only allows read methods plus sending already-signed transactions.</li>
+    </ul>
+    <p>If a source is unreachable, the page shows a dash or says so. It never fills in a number.</p>
+
+    <h2 id="fees">Fees</h2>
+    <p>stack adds no fee. You pay Solana's network fee, a priority fee capped at 0.0008 SOL per swap so it lands quickly, and the pools' own trading fees, which are already inside every Jupiter quote you see.</p>
+
+    <h2 id="limits">Limits and risks</h2>
+    <ul>
+      <li>Prices move. A basket spreads risk, it doesn't remove it. You can lose money.</li>
+      <li>Quotes change between seeing and signing. Slippage protection stops a swap that would land more than 0.75% worse.</li>
+      <li>Large amounts in thinner markets (EURC, gold) have real price impact. The Depth section on the home page shows it live.</li>
+      <li>Issuers can freeze or pause their tokens, as listed above.</li>
+      <li>There's no payment card. The card on the site is a picture of your balance.</li>
+      <li>Nothing on stack is financial advice. The mixes are examples, not recommendations.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy</h2>
+    <p>No cookies, no analytics, no sign-up. The site talks only to Jupiter and to its own Solana proxy, and the proxy stores nothing. Your chosen mix and wallet name are kept in this browser's local storage so the app remembers them.</p>
+  </main>
+</div>
+<div id="wpick" hidden><div class="box"><h4>Connect a wallet <button data-close aria-label="Close">×</button></h4><div id="wpList"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/core.js?v=3"></script>
+<script src="/assets/docs.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STACK</title>
+<meta name="description" content="Your balance as an ETF: see it, stack it, rebalance it and send it, from your own wallet.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="STACK"><meta property="og:image" content="https://stack-etf.vercel.app/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3"><link rel="stylesheet" href="/assets/app.css?v=2">
+</head>
+<body class="appbody">
+<nav class="nav" aria-label="Main">
+  <a class="lk" href="/">Home</a>
+  <a class="lk hide-s" href="/#markets">Markets</a>
+  <a class="lk hide-s" href="/#basket">Basket</a>
+  <a class="lk hide-s" href="/#routes">Routes</a>
+  <a class="lk hide-s" href="/#solana">Solana</a>
+  <a class="lk" href="/docs">Docs</a>
+  <button class="btn" data-connect data-label="Connect"><span class="wlbl">Connect</span></button>
+</nav>
+<main class="app">
+  <section class="gate" id="gate">
+    <div class="gcopy">
+      <div class="eyebrow">The app</div>
+      <h1>Your balance,<br>as an <em>ETF.</em></h1>
+      <p>Connect a wallet to see what you hold as one basket. Stack new money into it, rebalance it back to target and send from it. You sign every transaction.</p>
+      <div class="ctas"><button class="btn mag" data-connect data-label="Connect a wallet"><span class="wlbl">Connect a wallet</span></button><a class="btn ghost" href="/docs">How it works</a></div>
+      <div class="gnote">Phantom, Solflare, Backpack and any Wallet Standard wallet. stack never holds your funds.</div>
+    </div>
+    <div class="gside">
+      <div class="mcard sm" id="gcard"><div class="cw">stack</div><div class="chip"></div>
+        <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 8.5a5 5 0 0 1 0 7M12 6a8.5 8.5 0 0 1 0 12M15.5 3.5a12 12 0 0 1 0 17"/></svg>
+        <div class="cur"><span>SOL</span><span>BTC</span><span>ETH</span><span>USDC</span><span>EURC</span><span>GOLD</span></div><div class="etf">ETF</div><div class="shine"></div></div>
+      <div class="glive" id="glive"></div>
+    </div>
+  </section>
+
+  <section class="dash" id="dash" hidden>
+    <div class="col">
+      <div class="panel total rv">
+        <div class="ph"><span class="lbl">Your stack</span><span class="addr"><button id="copyAddr" class="chipbtn" title="Copy address"></button><a id="scanAddr" class="chipbtn" target="_blank" rel="noopener">Solscan ↗</a><button id="refresh" class="chipbtn" title="Refresh">↻</button></span></div>
+        <div class="tv num" id="tv">—</div>
+        <div class="tch"><span class="num" id="tch">—</span><span class="mute">in the last 24h, from live prices</span></div>
+        <div class="mixbars"><div class="mb"><span>Now</span><div class="bar" id="barNow"></div></div><div class="mb"><span>Target</span><div class="bar" id="barTgt"></div></div></div>
+        <div class="tabs sm" id="ptabs"><span class="pillbg"></span><button data-p="steady">Steady</button><button data-p="balanced">Balanced</button><button data-p="bold">Bold</button></div>
+      </div>
+      <div class="panel rv d1">
+        <div class="ph"><span class="lbl">Holdings</span><span class="mute sm" id="hstate"></span></div>
+        <div class="htable" id="htable"></div>
+        <div class="foot mute">Only the six basket assets are counted. Other tokens in your wallet are left alone.</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel act rv d1">
+        <div class="atabs" id="atabs"><button data-t="stack" class="on">Stack</button><button data-t="rebal">Rebalance</button><button data-t="send">Send</button></div>
+        <div class="abody" data-b="stack">
+          <p class="mute">Turn SOL or USDC into the basket. Each slice is a Jupiter swap into your wallet.</p>
+          <div class="field"><div class="fl"><span>You put in</span><span class="mute" id="sBal"></span></div>
+            <div class="inrow"><input id="sAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount"><div class="seg" id="sTok"><button data-k="USDC" class="on">USDC</button><button data-k="SOL">SOL</button></div><button class="chipbtn" id="sMax">Max</button></div></div>
+          <div class="plan" id="sPlan"></div>
+          <button class="btn wide" id="sGo" disabled>Preview</button>
+          <div class="runlog" id="sLog"></div>
+        </div>
+        <div class="abody" data-b="rebal" hidden>
+          <p class="mute">Bring your balance back to the target mix. Overweight assets are sold to USDC first, then USDC buys what's under.</p>
+          <div class="plan" id="rPlan"></div>
+          <button class="btn wide" id="rGo" disabled>Rebalance</button>
+          <div class="runlog" id="rLog"></div>
+        </div>
+        <div class="abody" data-b="send" hidden>
+          <p class="mute">Send any of the six to any Solana address.</p>
+          <div class="field"><div class="fl"><span>Asset</span><span class="mute" id="dBal"></span></div><div class="seg wrapseg" id="dTok"></div></div>
+          <div class="field"><div class="fl"><span>Amount</span></div><div class="inrow"><input id="dAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount to send"><button class="chipbtn" id="dMax">Max</button></div></div>
+          <div class="field"><div class="fl"><span>To</span></div><div class="inrow"><input id="dTo" autocomplete="off" spellcheck="false" placeholder="Solana address" aria-label="Recipient address"></div></div>
+          <button class="btn wide" id="dGo" disabled>Send</button>
+          <div class="runlog" id="dLog"></div>
+        </div>
+      </div>
+      <div class="panel rv d2">
+        <div class="ph"><span class="lbl">Activity</span><span class="mute sm">this wallet, on chain</span></div>
+        <div class="acts" id="acts"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="wpick" hidden><div class="box"><h4>Connect a wallet <button data-close aria-label="Close">×</button></h4><div id="wpList"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/web3.min.js"></script>
+<script src="/assets/core.js?v=3"></script>
+<script src="/assets/app.js?v=2"></script>
+</body>
+</html>
